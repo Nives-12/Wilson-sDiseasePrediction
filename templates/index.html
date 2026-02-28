@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wilson Disease AI Predictor</title>
+
+<style>
+
+body{
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#141e30,#243b55);
+margin:0;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:40px auto;
+background:white;
+color:#333;
+padding:40px;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+text-align:center;
+color:#0d6efd;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+label{
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:25px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#084298;
+}
+
+.card{
+margin-top:25px;
+padding:20px;
+border-radius:10px;
+}
+
+.success{
+background:#e7f6ec;
+border-left:6px solid #2e7d32;
+}
+
+.danger{
+background:#fdecea;
+border-left:6px solid #c62828;
+}
+
+.explanation{
+background:#eef3ff;
+margin-top:20px;
+padding:20px;
+border-radius:10px;
+}
+
+.badge{
+font-size:22px;
+font-weight:bold;
+}
+
+.footer{
+text-align:center;
+margin-top:20px;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Wilson Disease Prediction System</h1>
+
+<form method="POST">
+
+<div class="form-grid">
+
+{% for feature in input_features %}
+<div>
+<label>{{ feature|capitalize }}</label>
+<input type="number" step="any" name="{{ feature }}" required>
+</div>
+{% endfor %}
+
+</div>
+
+<br>
+
+<label>Ask AI Medical Question</label>
+<input type="text"
+name="question"
+value="What symptoms support the diagnosis?">
+
+<button type="submit">🔍 Predict & Explain</button>
+
+</form>
+
+
+{% if prediction is not none %}
+
+{% if prediction == 1 %}
+<div class="card danger">
+<h2>⚠ Wilson Disease Risk Detected</h2>
+<p class="badge">
+Prediction : Positive <br>
+Confidence : {{confidence}} %
+</p>
+</div>
+{% else %}
+<div class="card success">
+<h2>✅ Patient Appears Normal</h2>
+<p class="badge">
+Prediction : Negative <br>
+Confidence : {{confidence}} %
+</p>
+</div>
+{% endif %}
+
+{% endif %}
+
+
+{% if answer %}
+<div class="explanation">
+<h3>🤖 AI Explanation (RAG)</h3>
+<p>{{answer}}</p>
+</div>
+{% endif %}
+
+
+{% if error %}
+<div class="card danger">
+<p>Error: {{error}}</p>
+</div>
+{% endif %}
+
+<div class="footer">
+AI Clinical Decision Support • Flask + Deep Learning + RAG
+</div>
+
+</div>
+
+</body>
+</html>
